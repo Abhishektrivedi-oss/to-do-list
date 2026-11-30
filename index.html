@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3e9">
+  <title>My Little To-Do List</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="My little to-do list home">
+        <span class="brand-icon" aria-hidden="true">✓</span>
+        <span>my little list</span>
+      </a>
+      <time class="today-label" id="today-label"></time>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">STUDENT LIFE · ONE DAY AT A TIME</p>
+      <h1 id="page-title">Hey, you’ve got this<span class="heading-dot">.</span></h1>
+      <p class="subtitle">Write it down, take a breath, and tackle one thing at a time.</p>
+    </section>
+
+    <section class="todo-card" aria-label="Your to-do list">
+      <div class="card-heading">
+        <div>
+          <h2>Things to do</h2>
+          <p>Big or small, it all counts.</p>
+        </div>
+        <span class="card-doodle" aria-hidden="true">✳</span>
+      </div>
+
+      <form class="composer" id="task-form">
+        <label class="sr-only" for="task-input">Add a task</label>
+        <input
+          class="task-input"
+          id="task-input"
+          name="task"
+          type="text"
+          placeholder="e.g. finish my lab report"
+          maxlength="200"
+          autocomplete="off"
+          required
+        >
+        <button class="add-button" type="submit">Add it <span aria-hidden="true">＋</span></button>
+      </form>
+
+      <div class="list-toolbar">
+        <nav class="filters" aria-label="Filter tasks">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">To do</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Done</button>
+        </nav>
+        <p class="task-count" id="task-count" aria-live="polite"></p>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+    </section>
+
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    <p class="footer-note"><span aria-hidden="true">☕</span> You don't have to do it all at once.</p>
+  </main>
+</body>
+</html>
